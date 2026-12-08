@@ -2,7 +2,7 @@
 
 A rebuild of the Scottsdale Firebirds Baseball website that keeps the look of the original GoDaddy site — same logo, black/white/gray layout, Righteous and Josefin Sans fonts, square buttons, the club's own photos and wording — but with every page working, mobile-friendly layouts and SEO. Plain HTML, CSS and JavaScript — no build step, free to host.
 
-Images: `img/firebirds-logo.png` (the club logo, background removed) and `img/photos/` (the club's own photos from the old site, resized for the web; `-sm` versions are for phones). The old site's two GoDaddy stock photos were not reused.
+Images: `img/firebirds-logo.svg` and `img/firebirds-logo-yellow.svg` (the club logo redrawn as sharp vectors from the old site's small logo files — crisp at any size), `img/firebirds-logo.png` (512px, used for Google/AI logo data), `img/apple-touch-icon.png` and `img/favicon-48.png` (browser and phone icons) and `img/photos/` (the club's own photos from the old site, resized for the web; `-sm` versions are for phones). The old site's two GoDaddy stock photos were not reused.
 
 ## Pages
 

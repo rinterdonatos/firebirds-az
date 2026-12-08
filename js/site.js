@@ -107,7 +107,7 @@
   R.coaches = function (el) {
     el.innerHTML = (D.coaches || []).map(function (c) {
       var pic = c.photo ? '<img src="' + esc(c.photo) + '" alt="' + esc(c.name) + '">'
-                        : '<img class="placeholder" src="img/firebirds-logo.png" alt="">';
+                        : '<img class="placeholder" src="img/firebirds-logo.svg" alt="">';
       return '<article class="coach"><div class="avatar">' + pic + "</div>" +
         "<h3>" + esc(c.name) + (c.sample ? SAMPLE : "") + '</h3><div class="role">' + esc(c.role) + "</div><p>" + esc(c.bio) + "</p></article>";
     }).join("");
