@@ -132,6 +132,9 @@ section { padding: 80px 0; }
 .bg-black h2 { color: #fff; }
 .lead { font-size: 1.1rem; color: var(--gray-text); }
 .bg-black .lead { color: var(--dim-text); }
+.lineup { display: flex; justify-content: center; align-items: flex-end; gap: 4vw; margin: 10px auto 36px; max-width: 900px; }
+.lineup img { height: clamp(220px, 34vw, 420px); width: auto; min-width: 0; }
+@media (max-width: 560px) { .lineup { gap: 3vw; } .lineup img { height: 46vw; } }
 
 /* Feature row (photo + text) */
 .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
