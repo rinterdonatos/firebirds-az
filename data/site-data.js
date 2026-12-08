@@ -30,10 +30,9 @@ window.FIREBIRDS = {
   // Banner at the top of the home page. Set show: false to hide it.
   announcement: {
     show: true,
-    label: "Tryouts",
-    text: "10U–18U tryouts — new dates coming soon. Register your interest now.",
-    linkText: "Sign up",
-    link: "tryouts.html#register"
+    text: "Firebirds are having tryouts! 10U-18U. New dates coming soon.",
+    linkText: "Click to Tryout",
+    link: "tryouts.html"
   },
 
   tryouts: {

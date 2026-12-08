@@ -40,8 +40,7 @@
   R.announcement = function (el) {
     var a = D.announcement;
     if (!a || !a.show) { el.remove(); return; }
-    el.innerHTML = "<strong>" + esc(a.label) + "</strong><span>" + esc(a.text) + "</span>" +
-      (a.link ? ' <a href="' + esc(a.link) + '">' + esc(a.linkText || "Learn more") + " →</a>" : "");
+    el.innerHTML = esc(a.text) + (a.link ? ' <a href="' + esc(a.link) + '">' + esc(a.linkText || "Learn more") + "</a>" : "");
   };
 
   function eventHTML(ev) {
@@ -107,34 +106,22 @@
 
   R.coaches = function (el) {
     el.innerHTML = (D.coaches || []).map(function (c) {
-      var initials = c.sample ? "FB" : c.name.split(/\s+/).map(function (w) { return w[0]; }).join("").slice(0, 2);
-      return '<article class="card coach"><div class="avatar">' +
-        (c.photo ? '<img src="' + esc(c.photo) + '" alt="' + esc(c.name) + '">' : esc(initials)) + "</div>" +
+      var pic = c.photo ? '<img src="' + esc(c.photo) + '" alt="' + esc(c.name) + '">'
+                        : '<img class="placeholder" src="img/firebirds-logo.png" alt="">';
+      return '<article class="coach"><div class="avatar">' + pic + "</div>" +
         "<h3>" + esc(c.name) + (c.sample ? SAMPLE : "") + '</h3><div class="role">' + esc(c.role) + "</div><p>" + esc(c.bio) + "</p></article>";
     }).join("");
   };
 
-  R.contact = function (el) {
-    var rows = [
-      ["☎", "Phone", '<a href="tel:' + esc(C.phoneHref) + '">' + esc(C.phone) + "</a>"],
-      C.email ? ["✉", "Email", '<a href="mailto:' + esc(C.email) + '">' + esc(C.email) + "</a>"] : null,
-      ["⌖", "Location", '<a href="' + esc(C.mapsUrl) + '" target="_blank" rel="noopener">' + esc(C.address) + "</a>"],
-      C.instagram ? ["◎", "Instagram", '<a href="' + esc(C.instagram) + '" target="_blank" rel="noopener">@scottsdalefirebirds</a>'] : null
-    ].filter(Boolean);
-    el.innerHTML = rows.map(function (r) {
-      return '<li><span class="ico" aria-hidden="true">' + r[0] + "</span><div><b>" + r[1] + "</b>" + r[2] + "</div></li>";
-    }).join("");
-  };
-
   R.store = function (el) {
-    if (C.teamStoreUrl) el.innerHTML = '<a class="btn btn-ghost" href="' + esc(C.teamStoreUrl) + '" target="_blank" rel="noopener">Team Store</a>';
+    if (C.teamStoreUrl) el.innerHTML = '<a class="btn" href="' + esc(C.teamStoreUrl) + '" target="_blank" rel="noopener">Team Store</a>';
     else el.remove();
   };
 
   R.socials = function (el) {
     var h = "";
-    if (C.instagram) h += '<a href="' + esc(C.instagram) + '" aria-label="Instagram" rel="noopener" target="_blank">' + ICON.ig + "</a>";
     if (C.facebook) h += '<a href="' + esc(C.facebook) + '" aria-label="Facebook" rel="noopener" target="_blank">' + ICON.fb + "</a>";
+    if (C.instagram) h += '<a href="' + esc(C.instagram) + '" aria-label="Instagram" rel="noopener" target="_blank">' + ICON.ig + "</a>";
     el.innerHTML = h;
   };
 

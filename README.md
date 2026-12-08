@@ -1,14 +1,16 @@
 # Firebirds AZ website
 
-A modern rebuild of the Scottsdale Firebirds Baseball website (replacing the old GoDaddy site). Plain HTML, CSS and JavaScript — no build step, free to host.
+A rebuild of the Scottsdale Firebirds Baseball website that keeps the look of the original GoDaddy site — same logo, black/white/gray layout, Righteous and Josefin Sans fonts, square buttons, the club's own photos and wording — but with every page working, mobile-friendly layouts and SEO. Plain HTML, CSS and JavaScript — no build step, free to host.
+
+Images: `img/firebirds-logo.png` (the club logo, background removed) and `img/photos/` (the club's own photos from the old site, resized for the web; `-sm` versions are for phones). The old site's two GoDaddy stock photos were not reused.
 
 ## Pages
 
 | File | Page |
 |---|---|
-| `index.html` | Home: hero, tryout banner, programs, coaching philosophy, upcoming events, FAQ |
+| `index.html` | Home, in the same order as the old site: welcome, USA Prime, connect with us, photos, Youth/High School/Development, contact band, mission and philosophy, game schedule, subscribe, FAQ, contact |
 | `programs.html` | Youth travel (10U–14U), high school (15U–18U), training and clinics |
-| `tryouts.html` | Tryout dates, tryout-day steps, what to bring, registration form |
+| `tryouts.html` | 10U-18U Tryout: dates, how tryouts work, what to bring, sign-up form |
 | `schedule.html` | All events, filterable by team |
 | `coaches.html` | Coaching staff |
 | `about.html` | Mission, philosophy, USA Prime affiliation |
@@ -34,7 +36,7 @@ Then open http://localhost:8080.
 
 ## Deploy (free)
 
-Recommended: **Netlify** — drag this folder onto https://app.netlify.com/drop, or connect a GitHub repo. The tryout and contact forms use Netlify Forms and start working automatically once deployed there (submissions show in the Netlify dashboard; set up email notifications under Forms → Notifications). Cloudflare Pages or GitHub Pages also work, but the forms would need another service.
+Recommended: **Netlify** — drag this folder onto https://app.netlify.com/drop, or connect a GitHub repo. The tryout, contact and subscribe forms use Netlify Forms and start working automatically once deployed there (submissions show in the Netlify dashboard; set up email notifications under Forms → Notifications). Cloudflare Pages or GitHub Pages also work, but the forms would need another service.
 
 ## SEO and AI-search setup
 
