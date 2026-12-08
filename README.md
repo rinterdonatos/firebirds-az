@@ -10,6 +10,9 @@ Images: `img/firebirds-logo.svg` and `img/firebirds-logo-yellow.svg` (the club l
 |---|---|
 | `index.html` | Home, in the same order as the old site: welcome, USA Prime, connect with us, photos, Youth/High School/Development, contact band, mission and philosophy, game schedule, subscribe, FAQ, contact |
 | `programs.html` | Youth travel (10U–14U), high school (15U–18U), training and clinics |
+| `youth.html` | 10U–14U teams: their events and assigned coaches |
+| `high-school.html` | High school 15U–18U: their events and assigned coaches |
+| `development.html` | Private lessons (coaches who give lessons, with specialties) and clinics |
 | `tryouts.html` | 10U-18U Tryout: dates, how tryouts work, what to bring, sign-up form |
 | `schedule.html` | All events, filterable by team |
 | `coaches.html` | Coaching staff |
@@ -22,8 +25,8 @@ Images: `img/firebirds-logo.svg` and `img/firebirds-logo-yellow.svg` (the club l
 Once Supabase is set up (below), go to **`yoursite/admin.html`** and sign in. From there you can:
 
 - **Messages:** read contact messages, tryout sign-ups and newsletter subscribers; mark them read, delete them, or download them as a spreadsheet (CSV).
-- **Schedule & Tryouts:** add, edit and delete games, tournaments, clinics and tryouts. Times are Arizona time. Events with type "Tryout" also appear on the Tryout page. Past events drop off the site automatically.
-- **Coaches:** add coaches with role, bio and a photo link.
+- **Schedule & Tryouts:** add, edit and delete games, tournaments, clinics and tryouts. Times are Arizona time. Events with type "Tryout" also appear on the Tryout page; each group page (10U–14U, High School, Development) shows events for that team plus club-wide "All" events. Past events drop off the site automatically.
+- **Coaches:** add coaches with role, bio and a photo link; tick which pages they appear on (10U–14U, High School, Development), whether they give private lessons, and their specialties.
 - **Banner:** change or hide the announcement bar at the top of every page.
 - **Admins:** add or remove who can use the admin page.
 

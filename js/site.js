@@ -66,10 +66,13 @@
       .sort(function (a, b) { return new Date(a.start) - new Date(b.start); });
   }
 
+  // data-team="Youth" shows that group's events plus club-wide ("All") ones.
   R.upcoming = function (el) {
-    var list = upcoming().slice(0, Number(el.dataset.limit) || 3);
+    var team = el.dataset.team;
+    var list = upcoming().filter(function (e) { return !team || e.team === team || e.team === "All"; })
+      .slice(0, Number(el.dataset.limit) || 3);
     el.className = "event-list";
-    el.innerHTML = list.length ? list.map(eventHTML).join("") : '<div class="empty">New dates are on the way. Follow us on Instagram for updates.</div>';
+    el.innerHTML = list.length ? list.map(eventHTML).join("") : '<div class="empty">' + esc(el.dataset.empty || "New dates are on the way. Follow us on Instagram for updates.") + "</div>";
   };
 
   R.schedule = function (el) {
@@ -112,12 +115,37 @@
     el.innerHTML = ((D.tryouts || {}).bring || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
   };
 
+  var GROUP_LABEL = { "Youth": "10U–14U", "High School": "High School", "Development": "Development" };
+  var GROUP_PAGE = { "Youth": "youth.html", "High School": "high-school.html", "Development": "development.html" };
+
+  // data-group="Youth" → coaches assigned to that group; data-lessons → coaches who give private lessons.
   R.coaches = function (el) {
-    el.innerHTML = (D.coaches || []).map(function (c) {
+    var group = el.dataset.group, lessons = "lessons" in el.dataset;
+    var list = (D.coaches || []).filter(function (c) {
+      if (lessons) return c.lessons;
+      if (group) return (c.groups || []).indexOf(group) >= 0;
+      return true;
+    });
+    var section = el.closest("[data-hide-empty]");
+    if (section) section.hidden = !list.length;
+    if (!list.length) {
+      el.innerHTML = '<div class="empty">' + esc(el.dataset.empty || "Coaches will be listed soon.") + "</div>";
+      return;
+    }
+    el.innerHTML = list.map(function (c) {
       var pic = c.photo ? '<img src="' + esc(c.photo) + '" alt="' + esc(c.name) + '">'
                         : '<img class="placeholder" src="img/firebirds-logo.svg" alt="">';
+      var tags = (c.groups || []).filter(function (g) { return g !== group; }).map(function (g) {
+        return GROUP_PAGE[g] ? '<a href="' + GROUP_PAGE[g] + '">' + esc(GROUP_LABEL[g] || g) + "</a>" : "";
+      }).join("");
+      if (c.lessons && !lessons) tags += '<a class="lesson-tag" href="development.html#lessons">Private lessons</a>';
       return '<article class="coach"><div class="avatar">' + pic + "</div>" +
-        "<h3>" + esc(c.name) + (c.sample ? SAMPLE : "") + '</h3><div class="role">' + esc(c.role) + "</div><p>" + esc(c.bio) + "</p></article>";
+        "<h3>" + esc(c.name) + (c.sample ? SAMPLE : "") + '</h3><div class="role">' + esc(c.role) + "</div>" +
+        (c.specialties ? '<p class="specialties"><strong>Specialties:</strong> ' + esc(c.specialties) + "</p>" : "") +
+        (c.bio ? "<p>" + esc(c.bio) + "</p>" : "") +
+        (tags ? '<div class="coach-tags">' + tags + "</div>" : "") +
+        (lessons ? '<a class="btn" href="contact.html?lesson=' + encodeURIComponent(c.name) + '#contact-form">Ask about lessons</a>' : "") +
+        "</article>";
     }).join("");
   };
 
@@ -157,7 +185,7 @@
     }
     Promise.all([
       get("events?select=start_at,title,kind,team,location&order=start_at.asc"),
-      get("coaches?select=name,role,bio,photo_url&order=sort_order.asc,id.asc"),
+      get("coaches?select=name,role,bio,photo_url,groups,offers_lessons,specialties&order=sort_order.asc,id.asc"),
       get("settings?select=key,value")
     ]).then(function (res) {
       var events = res[0].map(function (e) {
@@ -168,7 +196,9 @@
         sessions: events.filter(function (e) { return e.kind === "Tryout"; })
       });
       if (res[1].length) {
-        D.coaches = res[1].map(function (c) { return { name: c.name, role: c.role, bio: c.bio, photo: c.photo_url }; });
+        D.coaches = res[1].map(function (c) {
+          return { name: c.name, role: c.role, bio: c.bio, photo: c.photo_url, groups: c.groups || [], lessons: c.offers_lessons, specialties: c.specialties };
+        });
       }
       res[2].forEach(function (row) { if (row.key === "announcement") D.announcement = row.value; });
       renderBlocks(["announcement", "upcoming", "schedule", "tryouts", "coaches"]);
@@ -218,8 +248,15 @@
     });
   }
 
+  function prefillLesson() {
+    var m = /[?&]lesson=([^&#]*)/.exec(location.search);
+    var box = document.getElementById("c-msg");
+    if (m && box && !box.value) box.value = "Hi, I'd like to ask about private lessons with " + decodeURIComponent(m[1].replace(/\+/g, " ")) + ".";
+  }
+
   wireNav();
   renderBlocks();
+  prefillLesson();
   loadLive();
   wireForms();
 })();

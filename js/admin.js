@@ -303,7 +303,7 @@
   function eventRow(r) {
     return '<div class="row"><div class="when">' + fmt(r.start_at, { weekday: "short", month: "short", day: "numeric" }) +
       "<small>" + fmt(r.start_at, { hour: "numeric", minute: "2-digit" }) + "</small></div>" +
-      '<div class="what"><strong>' + esc(r.title) + '</strong><small>' + esc(r.kind) + " · " + esc(r.team) + (r.location ? " · " + esc(r.location) : "") + "</small></div>" +
+      '<div class="what"><strong>' + esc(r.title) + '</strong><small>' + esc(r.kind) + " · " + esc(r.team === "Youth" ? "10U–14U" : r.team) + (r.location ? " · " + esc(r.location) : "") + "</small></div>" +
       '<div class="row-actions"><button class="btn btn-sm btn-gray" data-act="edit" data-id="' + r.id + '">Edit</button>' +
       '<button class="btn btn-sm btn-danger" data-act="del" data-id="' + r.id + '">Delete</button></div></div>';
   }
@@ -330,10 +330,25 @@
   var coachEditor = editor({
     form: "#coach-form", cancel: "#coach-cancel", title: "#coach-form-title", table: "coaches",
     addTitle: "Add a coach", editTitle: "Edit coach",
-    toRow: function (d) { return { name: d.name, role: d.role || null, bio: d.bio || null, photo_url: d.photo_url || null, sort_order: Number(d.sort_order) || 0 }; },
+    toRow: function (d) {
+      var groups = [];
+      if (d.g_youth) groups.push("Youth");
+      if (d.g_hs) groups.push("High School");
+      if (d.g_dev) groups.push("Development");
+      return {
+        name: d.name, role: d.role || null, bio: d.bio || null, photo_url: d.photo_url || null,
+        sort_order: Number(d.sort_order) || 0, groups: groups, offers_lessons: !!d.offers_lessons, specialties: d.specialties || null
+      };
+    },
     fill: function (f, r) {
+      var g = r.groups || [];
       f.elements.name.value = r.name; f.elements.role.value = r.role || ""; f.elements.bio.value = r.bio || "";
       f.elements.photo_url.value = r.photo_url || ""; f.elements.sort_order.value = r.sort_order || 0;
+      f.elements.g_youth.checked = g.indexOf("Youth") >= 0;
+      f.elements.g_hs.checked = g.indexOf("High School") >= 0;
+      f.elements.g_dev.checked = g.indexOf("Development") >= 0;
+      f.elements.offers_lessons.checked = !!r.offers_lessons;
+      f.elements.specialties.value = r.specialties || "";
     },
     reload: function () { loadCoaches(); }
   });
@@ -341,7 +356,10 @@
     api.list("coaches", "sort_order", true).then(function (rows) {
       coaches = rows;
       $("#coach-list").innerHTML = rows.length ? rows.map(function (r) {
-        return '<div class="row"><div class="what"><strong>' + esc(r.name) + "</strong><small>" + esc(r.role || "") + "</small></div>" +
+        var label = { "Youth": "10U–14U", "High School": "High School", "Development": "Development" };
+        var bits = [r.role].concat((r.groups || []).map(function (g) { return label[g] || g; }));
+        if (r.offers_lessons) bits.push("Lessons" + (r.specialties ? ": " + r.specialties : ""));
+        return '<div class="row"><div class="what"><strong>' + esc(r.name) + "</strong><small>" + esc(bits.filter(Boolean).join(" · ")) + "</small></div>" +
           '<div class="row-actions"><button class="btn btn-sm btn-gray" data-act="edit" data-id="' + r.id + '">Edit</button>' +
           '<button class="btn btn-sm btn-danger" data-act="del" data-id="' + r.id + '">Delete</button></div></div>';
       }).join("") : '<div class="empty">No coaches added yet.</div>';

@@ -56,6 +56,10 @@ create table if not exists public.coaches (
   photo_url   text,
   sort_order  int not null default 0
 );
+-- Which pages a coach shows on, and private lessons (added later; safe to re-run)
+alter table public.coaches add column if not exists groups text[] not null default '{}';
+alter table public.coaches add column if not exists offers_lessons boolean not null default false;
+alter table public.coaches add column if not exists specialties text;
 
 -- ---------- Site settings (announcement banner) ----------
 create table if not exists public.settings (

@@ -92,13 +92,13 @@
             <div class="field"><label for="e-kind">Type*</label>
               <select id="e-kind" name="kind" required><option>Game</option><option>Tournament</option><option>Practice</option><option>Clinic</option><option>Tryout</option><option>Event</option></select></div>
             <div class="field"><label for="e-team">Team*</label>
-              <select id="e-team" name="team" required><option>All</option><option>Youth</option><option>High School</option></select></div>
+              <select id="e-team" name="team" required><option value="All">All (club-wide)</option><option value="Youth">10U–14U</option><option value="High School">High School</option><option value="Development">Development</option></select></div>
           </div>
           <div class="form-grid">
             <div class="field"><label for="e-title">Title*</label><input id="e-title" name="title" required maxlength="120" placeholder="e.g. 12U vs. Desert Storm"></div>
             <div class="field"><label for="e-loc">Location</label><input id="e-loc" name="location" maxlength="120" placeholder="e.g. Scottsdale Sports Complex"></div>
           </div>
-          <p class="small muted">Events with type “Tryout” also show on the Tryout page.</p>
+          <p class="small muted">Events with type “Tryout” also show on the Tryout page. Each group’s page shows its own events plus “All” events.</p>
           <div class="btn-row"><button class="btn" type="submit">Save event</button><button class="btn btn-gray" type="button" id="event-cancel" hidden>Cancel edit</button></div>
         </form>
         <h3 class="list-title">Upcoming</h3>
@@ -114,6 +114,14 @@
             <div class="field"><label for="co-name">Name*</label><input id="co-name" name="name" required maxlength="80"></div>
             <div class="field"><label for="co-role">Role</label><input id="co-role" name="role" maxlength="80" placeholder="e.g. Pitching Coach"></div>
           </div>
+          <fieldset class="field checks">
+            <legend>Shows on these pages</legend>
+            <label><input type="checkbox" name="g_youth"> 10U–14U</label>
+            <label><input type="checkbox" name="g_hs"> High School</label>
+            <label><input type="checkbox" name="g_dev"> Development (clinics)</label>
+          </fieldset>
+          <div class="field check"><label><input type="checkbox" name="offers_lessons"> Available for private lessons</label></div>
+          <div class="field"><label for="co-spec">Specialties</label><input id="co-spec" name="specialties" maxlength="160" placeholder="e.g. Pitching, catching, hitting mechanics"></div>
           <div class="field"><label for="co-bio">Bio</label><textarea id="co-bio" name="bio" maxlength="1500"></textarea></div>
           <div class="form-grid">
             <div class="field"><label for="co-photo">Photo link</label><input id="co-photo" name="photo_url" placeholder="img/coaches/name.jpg or https://…"></div>

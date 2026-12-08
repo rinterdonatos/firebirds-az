@@ -286,3 +286,12 @@ textarea { min-height: 140px; resize: vertical; }
 }
 
 [hidden] { display: none !important; }
+
+/* Coach groups, specialties and lessons */
+.coach .specialties { color: var(--ink); }
+.coach-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 4px 0 18px; }
+.coach-tags a { font-size: .78rem; text-transform: uppercase; letter-spacing: 1.5px; padding: 4px 9px; border: 1px solid #000; color: #000; text-decoration: none; }
+.coach-tags a:hover { background: #000; color: #fff; }
+.coach-tags a.lesson-tag { background: var(--yellow); border-color: var(--yellow); }
+.coach .btn { margin-top: 6px; }
+.group-intro ul { color: var(--gray-text); text-align: left; display: inline-block; margin: 0 0 1.4em; }

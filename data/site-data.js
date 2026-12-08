@@ -52,18 +52,21 @@ window.FIREBIRDS = {
   },
 
   // kind: "Game", "Tournament", "Practice", "Clinic" or "Tryout"
+  // team: "Youth" (10U–14U), "High School", "Development" or "All"
   schedule: [
     { start: "2027-01-16T09:00:00-07:00", title: "10U–14U Tryouts", kind: "Tryout", team: "Youth", location: "Scottsdale", sample: true },
     { start: "2027-01-16T12:00:00-07:00", title: "15U–18U Tryouts", kind: "Tryout", team: "High School", location: "Scottsdale", sample: true },
-    { start: "2027-01-23T10:00:00-07:00", title: "Winter Hitting Clinic", kind: "Clinic", team: "All", location: "Scottsdale Airpark", sample: true },
+    { start: "2027-01-23T10:00:00-07:00", title: "Winter Hitting Clinic", kind: "Clinic", team: "Development", location: "Scottsdale Airpark", sample: true },
     { start: "2027-02-06T08:00:00-07:00", title: "Season Opener Tournament", kind: "Tournament", team: "Youth", location: "Phoenix", sample: true },
     { start: "2027-02-13T08:00:00-07:00", title: "Desert Showcase", kind: "Tournament", team: "High School", location: "Mesa", sample: true }
   ],
 
-  // photo: path to an image in /img (optional). Leave blank to show initials.
+  // photo: path to an image in /img (optional). Leave blank to show the logo.
+  // groups: any of "Youth" (10U–14U), "High School", "Development" — the pages the coach appears on.
+  // lessons: true if they give private lessons (shows on the Development page with their specialties).
   coaches: [
-    { name: "Coach name", role: "Head Coach / Director", bio: "Bio coming soon — playing and coaching background, teams and specialties.", photo: "", sample: true },
-    { name: "Coach name", role: "Pitching Coach", bio: "Bio coming soon.", photo: "", sample: true },
-    { name: "Coach name", role: "Hitting Coach", bio: "Bio coming soon.", photo: "", sample: true }
+    { name: "Coach name", role: "Head Coach / Director", groups: ["Youth", "High School"], lessons: true, specialties: "Hitting, infield defense", bio: "Bio coming soon — playing and coaching background, teams and specialties.", photo: "", sample: true },
+    { name: "Coach name", role: "Pitching Coach", groups: ["High School", "Development"], lessons: true, specialties: "Pitching mechanics, velocity, arm care", bio: "Bio coming soon.", photo: "", sample: true },
+    { name: "Coach name", role: "Hitting Coach", groups: ["Youth", "Development"], lessons: false, specialties: "", bio: "Bio coming soon.", photo: "", sample: true }
   ]
 };

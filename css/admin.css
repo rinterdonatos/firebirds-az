@@ -25,6 +25,10 @@ body.admin { background: var(--gray-bg); }
 .form-grid.three { grid-template-columns: 1.3fr 1fr 1fr; }
 .field.check label { display: flex; align-items: center; gap: 10px; }
 .field.check input { width: auto; }
+.field.checks { border: 0; padding: 0; margin: 0 0 18px; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.field.checks legend { font-size: .95rem; margin-bottom: 8px; padding: 0; width: 100%; }
+.field.checks label { display: flex; align-items: center; gap: 8px; margin: 0; }
+.field.checks input { width: auto; }
 .inline-form { display: flex; gap: 10px; }
 .inline-form input { flex: 1; }
 

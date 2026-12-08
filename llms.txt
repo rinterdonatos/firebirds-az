@@ -16,6 +16,9 @@ Key facts:
 - [Home](https://firebirdsaz.org/): overview, programs, coaching philosophy, upcoming events, FAQ
 - [Tryouts](https://firebirdsaz.org/tryouts.html): tryout dates, what to bring, registration form
 - [Programs](https://firebirdsaz.org/programs.html): youth travel teams, high school program, training and clinics
+- [10U–14U Youth Teams](https://firebirdsaz.org/youth.html): youth travel teams, their schedule and coaches
+- [High School 15U–18U](https://firebirdsaz.org/high-school.html): high school program, schedule and coaches
+- [Development](https://firebirdsaz.org/development.html): private lessons (coaches and their specialties) and clinics
 - [Schedule](https://firebirdsaz.org/schedule.html): games, tournaments, clinics and tryouts
 - [Coaches](https://firebirdsaz.org/coaches.html): coaching staff
 - [About](https://firebirdsaz.org/about.html): mission, development commitment, USA Prime affiliation
