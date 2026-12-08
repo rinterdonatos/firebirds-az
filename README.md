@@ -40,6 +40,8 @@ Then open http://localhost:8080.
 
 ## Admin and forms setup (Supabase, free) — one time, about 10 minutes
 
+**Already done for this site:** project `firebirds-az` (https://caildosmenxssvvqquzh.supabase.co), database set up, `js/config.js` filled in, sign-in addresses set for https://rinterdonatos.github.io/firebirds-az/. The steps below are for reference or for setting up a new project.
+
 1. Create a free account at https://supabase.com and click **New project** (any name, e.g. `firebirds`; save the database password somewhere safe; pick the **West US** region).
 2. Open **SQL Editor → New query**. Open `supabase/setup.sql` from this folder, change `you@example.com` on the last line to your own email, paste the whole file in and click **Run**.
 3. Open **Project Settings → API**. Copy the **Project URL** and the **anon public** key into `js/config.js`. (Never use the `service_role` key on the website.)
@@ -52,6 +54,19 @@ Notes:
 - Anyone can send a form, but only people on the admin list can read messages or change content. Those rules are enforced by the database (`supabase/setup.sql`), not just the page.
 - Supabase's built-in email (confirmations and password resets) is limited to a few emails per hour. That is fine for a handful of admins; for more, connect an email service under **Authentication → Emails → SMTP Settings**.
 - Free Supabase projects pause after a week with no visits. Normal site traffic keeps it awake; if it pauses, click **Restore** in the Supabase dashboard.
+
+## Email alerts for new messages
+
+Already set up in Supabase: the `notify-message` Edge Function (code in `supabase/functions/notify-message/index.ts`) and a Database Webhook named `email_on_new_message` that runs it whenever a form is sent. It emails the alert address through Resend (free, 100 emails a day). To turn it on:
+
+1. Sign up at https://resend.com **using the email address that should receive the alerts** (on the free plan Resend only sends to your own account email until you verify a domain).
+2. In Resend, open **API Keys → Create API key** (permission "Sending access") and copy it.
+3. In Supabase open **Edge Functions → Secrets** and add two secrets:
+   - `RESEND_API_KEY` = the key from Resend
+   - `NOTIFY_EMAIL` = the same email you signed up to Resend with
+4. Send a test message from the Contact page. The email arrives from "Firebirds Website", and hitting Reply answers the person who wrote in.
+
+Until the secrets are added, messages still save and show on the admin page; only the email is skipped.
 
 ## Deploy on GitHub Pages (free)
 
