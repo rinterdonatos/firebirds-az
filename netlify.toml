@@ -1,8 +1,0 @@
-[build]
-  publish = "."
-
-# Cache photos and the logo for a week; pages always fresh.
-[[headers]]
-  for = "/img/*"
-  [headers.values]
-    Cache-Control = "public, max-age=604800"

@@ -1,6 +1,6 @@
 # Firebirds AZ website
 
-A rebuild of the Scottsdale Firebirds Baseball website that keeps the look of the original GoDaddy site — same logo, black/white/gray layout, Righteous and Josefin Sans fonts, square buttons, the club's own photos and wording — but with every page working, mobile-friendly layouts and SEO. Plain HTML, CSS and JavaScript — no build step, free to host.
+A rebuild of the Scottsdale Firebirds Baseball website that keeps the look of the original GoDaddy site — same logo, black/white/gray layout, Righteous and Josefin Sans fonts, square buttons, the club's own photos and wording — but with every page working, mobile-friendly layouts and SEO. Plain HTML, CSS and JavaScript — no build step, free to host on GitHub Pages. A free Supabase database powers the contact/tryout/subscribe forms and the admin page.
 
 Images: `img/firebirds-logo.svg` and `img/firebirds-logo-yellow.svg` (the club logo redrawn as sharp vectors from the old site's small logo files — crisp at any size), `img/firebirds-logo.png` (512px, used for Google/AI logo data), `img/apple-touch-icon.png` and `img/favicon-48.png` (browser and phone icons) and `img/photos/` (the club's own photos from the old site, resized for the web; `-sm` versions are for phones). The old site's two GoDaddy stock photos were not reused.
 
@@ -15,17 +15,21 @@ Images: `img/firebirds-logo.svg` and `img/firebirds-logo-yellow.svg` (the club l
 | `coaches.html` | Coaching staff |
 | `about.html` | Mission, philosophy, USA Prime affiliation |
 | `contact.html` | Phone, location, contact form |
+| `admin.html` | Admin dashboard (not linked from the site, hidden from search): messages, schedule and tryout dates, coaches, banner, admin users |
 
-## Everyday updates — edit `data/site-data.js`
+## Everyday updates — use the admin page
 
-Tryout dates, the schedule, coaches, the home-page banner and contact links all live in **`data/site-data.js`**.
+Once Supabase is set up (below), go to **`yoursite/admin.html`** and sign in. From there you can:
 
-- Write every time with the Arizona offset: `"2027-01-16T09:00:00-07:00"` (Arizona is MST all year).
-- Past events disappear from the site automatically.
-- Entries marked `sample: true` show a **Sample** tag. Replace them with real info and delete the flag.
-- Coach photos: put the image in `img/` and set `photo: "img/coach-name.jpg"`.
+- **Messages:** read contact messages, tryout sign-ups and newsletter subscribers; mark them read, delete them, or download them as a spreadsheet (CSV).
+- **Schedule & Tryouts:** add, edit and delete games, tournaments, clinics and tryouts. Times are Arizona time. Events with type "Tryout" also appear on the Tryout page. Past events drop off the site automatically.
+- **Coaches:** add coaches with role, bio and a photo link.
+- **Banner:** change or hide the announcement bar at the top of every page.
+- **Admins:** add or remove who can use the admin page.
 
-Text that should be found by Google and AI assistants (programs, FAQ, about) is written directly in the HTML pages, so edit those files for that copy.
+To look around before Supabase is set up, open `admin.html?demo` (changes stay in your browser only).
+
+`data/site-data.js` holds contact details and the built-in backup content: the site shows it until Supabase is connected, and if Supabase can't be reached. Text that should be found by Google and AI assistants (programs, FAQ, about) is written directly in the HTML pages, so edit those files for that copy.
 
 ## Preview locally
 
@@ -34,9 +38,28 @@ python -m http.server 8080
 ```
 Then open http://localhost:8080.
 
-## Deploy (free)
+## Admin and forms setup (Supabase, free) — one time, about 10 minutes
 
-Recommended: **Netlify** — drag this folder onto https://app.netlify.com/drop, or connect a GitHub repo. The tryout, contact and subscribe forms use Netlify Forms and start working automatically once deployed there (submissions show in the Netlify dashboard; set up email notifications under Forms → Notifications). Cloudflare Pages or GitHub Pages also work, but the forms would need another service.
+1. Create a free account at https://supabase.com and click **New project** (any name, e.g. `firebirds`; save the database password somewhere safe; pick the **West US** region).
+2. Open **SQL Editor → New query**. Open `supabase/setup.sql` from this folder, change `you@example.com` on the last line to your own email, paste the whole file in and click **Run**.
+3. Open **Project Settings → API**. Copy the **Project URL** and the **anon public** key into `js/config.js`. (Never use the `service_role` key on the website.)
+4. Open **Authentication → URL Configuration** and set **Site URL** to your site's address (for example `https://yourname.github.io/firebirds-az/`). Add the same address followed by `admin.html` under **Redirect URLs**.
+5. Go to `admin.html` on your site, type your email and a password, click **Create account**, confirm the email Supabase sends you, then sign in.
+
+To add another admin: on the **Admins** tab add their email; they then open `admin.html` and click **Create account**. Removing someone from the list takes away their access immediately.
+
+Notes:
+- Anyone can send a form, but only people on the admin list can read messages or change content. Those rules are enforced by the database (`supabase/setup.sql`), not just the page.
+- Supabase's built-in email (confirmations and password resets) is limited to a few emails per hour. That is fine for a handful of admins; for more, connect an email service under **Authentication → Emails → SMTP Settings**.
+- Free Supabase projects pause after a week with no visits. Normal site traffic keeps it awake; if it pauses, click **Restore** in the Supabase dashboard.
+
+## Deploy on GitHub Pages (free)
+
+1. Create a repository on GitHub and push this folder to it.
+2. In the repository: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, branch `main`, folder `/ (root)`, then **Save**.
+3. The site appears at `https://<your-username>.github.io/<repository-name>/` within a minute or two. To use a custom domain such as `firebirdsaz.org`, enter it under **Settings → Pages → Custom domain** and follow GitHub's DNS instructions.
+
+The empty `.nojekyll` file tells GitHub to serve the files as-is.
 
 ## SEO and AI-search setup
 

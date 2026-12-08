@@ -1,10 +1,17 @@
 /* Firebirds AZ — shared header/footer, content rendering and forms.
-   Content lives in data/site-data.js; you shouldn't need to edit this file for updates. */
+   Content comes from Supabase (edited at admin.html) once js/config.js is filled in.
+   Until then, and as a backup if Supabase can't be reached, it uses data/site-data.js. */
 (function () {
   "use strict";
   var D = window.FIREBIRDS || {};
   var C = D.club || {};
   var TZ = "America/Phoenix"; // Arizona: MST all year
+  var CFG = window.FIREBIRDS_CONFIG || {};
+  var LIVE = !!(CFG.supabaseUrl && CFG.supabaseAnonKey);
+  var API = LIVE ? CFG.supabaseUrl.replace(/\/+$/, "") + "/rest/v1/" : "";
+  function apiHeaders(extra) {
+    return Object.assign({ apikey: CFG.supabaseAnonKey, Authorization: "Bearer " + CFG.supabaseAnonKey }, extra || {});
+  }
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -39,7 +46,8 @@
 
   R.announcement = function (el) {
     var a = D.announcement;
-    if (!a || !a.show) { el.remove(); return; }
+    if (!a || !a.show) { el.hidden = true; return; }
+    el.hidden = false;
     el.innerHTML = esc(a.text) + (a.link ? ' <a href="' + esc(a.link) + '">' + esc(a.linkText || "Learn more") + "</a>" : "");
   };
 
@@ -96,7 +104,7 @@
     var s = (t.sessions || []).filter(function (x) { return new Date(x.start).getTime() >= now; });
     el.className = "event-list";
     el.innerHTML = s.length ? s.map(function (x) {
-      return eventHTML({ start: x.start, title: x.ages + " Tryout", kind: "Tryout", location: x.location, sample: x.sample });
+      return eventHTML({ start: x.start, title: x.title || x.ages + " Tryout", kind: "Tryout", location: x.location, team: x.team, sample: x.sample });
     }).join("") : '<div class="empty"><strong>Tryout dates coming soon.</strong><br>Register your interest below and we’ll contact you as soon as dates are set.</div>';
   };
 
@@ -129,42 +137,89 @@
 
   R.phone = function (el) { el.textContent = C.phone; el.href = "tel:" + C.phoneHref; };
 
-  function renderBlocks() {
+  function renderBlocks(only) {
     document.querySelectorAll("[data-render]").forEach(function (el) {
-      var fn = R[el.dataset.render];
+      var name = el.dataset.render;
+      if (only && only.indexOf(name) < 0) return;
+      var fn = R[name];
       if (fn) fn(el);
     });
   }
 
-  /* ---------- Forms (Netlify Forms when deployed; friendly fallback otherwise) ---------- */
+  /* ---------- Live content from Supabase (falls back to site-data.js) ---------- */
+  function loadLive() {
+    if (!LIVE) return;
+    function get(path) {
+      return fetch(API + path, { headers: apiHeaders() }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      });
+    }
+    Promise.all([
+      get("events?select=start_at,title,kind,team,location&order=start_at.asc"),
+      get("coaches?select=name,role,bio,photo_url&order=sort_order.asc,id.asc"),
+      get("settings?select=key,value")
+    ]).then(function (res) {
+      var events = res[0].map(function (e) {
+        return { start: e.start_at, title: e.title, kind: e.kind, team: e.team, location: e.location };
+      });
+      D.schedule = events;
+      D.tryouts = Object.assign({}, D.tryouts, {
+        sessions: events.filter(function (e) { return e.kind === "Tryout"; })
+      });
+      if (res[1].length) {
+        D.coaches = res[1].map(function (c) { return { name: c.name, role: c.role, bio: c.bio, photo: c.photo_url }; });
+      }
+      res[2].forEach(function (row) { if (row.key === "announcement") D.announcement = row.value; });
+      renderBlocks(["announcement", "upcoming", "schedule", "tryouts", "coaches"]);
+    }).catch(function () { /* keep the built-in content */ });
+  }
+
+  /* ---------- Forms: saved to Supabase, read at admin.html ---------- */
+  var FIELD_MAP = {
+    contact: { name: "name", email: "email", phone: "phone", message: "message" },
+    tryout: { name: "parent", email: "email", phone: "phone", message: "notes" },
+    subscribe: { email: "email" }
+  };
+
   function wireForms() {
-    document.querySelectorAll("form[data-netlify]").forEach(function (form) {
+    document.querySelectorAll("form[data-form]").forEach(function (form) {
       form.addEventListener("submit", function (e) {
         e.preventDefault();
+        var kind = form.dataset.form;
         var status = form.querySelector(".form-status");
         var btn = form.querySelector("[type=submit]");
+        var data = {};
+        new FormData(form).forEach(function (v, k) { data[k] = String(v).trim(); });
+        var show = function (html) { status.classList.remove("hidden"); status.innerHTML = html; };
+        var callUs = "please call us at <a href=\"tel:" + esc(C.phoneHref) + "\">" + esc(C.phone) + "</a>.";
+        if (data.company) { form.reset(); show("<strong>Thanks!</strong>"); return; } // spam trap
+        if (!LIVE) { show("Online forms aren’t connected yet, " + callUs); return; }
+        var map = FIELD_MAP[kind] || {};
+        var row = { kind: kind, details: {} };
+        Object.keys(map).forEach(function (col) { row[col] = data[map[col]] || null; });
+        Object.keys(data).forEach(function (k) {
+          var used = Object.keys(map).some(function (col) { return map[col] === k; });
+          if (!used && k !== "company") row.details[k] = data[k];
+        });
         btn.disabled = true;
-        var body = new URLSearchParams(new FormData(form)).toString();
-        var local = location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-        var done = function (ok) {
-          btn.disabled = false;
-          status.classList.remove("hidden");
-          if (ok) {
-            form.reset();
-            status.innerHTML = "<strong>Thanks!</strong> We got your message and will be in touch soon.";
-          } else {
-            status.innerHTML = "Sorry, that didn’t send. Please call us at <a href=\"tel:" + esc(C.phoneHref) + "\">" + esc(C.phone) + "</a>.";
-          }
-        };
-        if (local) { status.classList.remove("hidden"); status.textContent = "Preview mode: forms send once the site is deployed."; btn.disabled = false; return; }
-        fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body })
-          .then(function (r) { done(r.ok); })
-          .catch(function () { done(false); });
+        fetch(API + "submissions", {
+          method: "POST",
+          headers: apiHeaders({ "Content-Type": "application/json", Prefer: "return=minimal" }),
+          body: JSON.stringify(row)
+        }).then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          form.reset();
+          show(kind === "subscribe" ? "<strong>You’re signed up!</strong>" : "<strong>Thanks!</strong> We got your message and will be in touch soon.");
+        }).catch(function () {
+          show("Sorry, that didn’t send. " + callUs.charAt(0).toUpperCase() + callUs.slice(1));
+        }).then(function () { btn.disabled = false; });
       });
     });
   }
 
   wireNav();
   renderBlocks();
+  loadLive();
   wireForms();
 })();

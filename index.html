@@ -139,8 +139,7 @@
       <div class="wrap" style="flex-direction:column">
         <h2>Subscribe</h2>
         <p style="max-width:620px;margin:0">Sign up to hear from us about the top travel baseball club in Scottsdale, tryouts, camps, clinics, and special events.</p>
-        <form class="subscribe-form" name="subscribe" method="POST" data-netlify="true" netlify-honeypot="company" style="width:100%">
-          <input type="hidden" name="form-name" value="subscribe">
+        <form class="subscribe-form" name="subscribe" data-form="subscribe" style="width:100%">
           <p class="hidden"><label>Leave this empty <input name="company"></label></p>
           <label class="hidden" for="s-email">Email Address</label>
           <input id="s-email" name="email" type="email" placeholder="Email Address" required autocomplete="email">
@@ -175,9 +174,8 @@
           <p><a href="https://www.instagram.com/scottsdalefirebirds" target="_blank" rel="noopener">Instagram: @scottsdalefirebirds</a></p>
           <div data-render="store"></div>
         </div>
-        <form class="form-box" name="contact" method="POST" data-netlify="true" netlify-honeypot="company">
+        <form class="form-box" name="contact" data-form="contact">
           <h3>Send Us a Message</h3>
-          <input type="hidden" name="form-name" value="contact">
           <p class="hidden"><label>Leave this empty <input name="company"></label></p>
           <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name"></div>
           <div class="field"><label for="c-email">Email*</label><input id="c-email" name="email" type="email" required autocomplete="email"></div>
@@ -198,6 +196,7 @@
       <div class="socials" data-render="socials"></div>
     </div>
   </footer>
+  <script src="js/config.js"></script>
   <script src="data/site-data.js"></script>
   <script src="js/site.js"></script>
 </body>

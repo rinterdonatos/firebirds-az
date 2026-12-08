@@ -89,8 +89,7 @@
     <section id="register">
       <div class="wrap narrow">
         <h2>Tryout Sign Up</h2>
-        <form class="form-box" name="tryout" method="POST" data-netlify="true" netlify-honeypot="company">
-          <input type="hidden" name="form-name" value="tryout">
+        <form class="form-box" name="tryout" data-form="tryout">
           <p class="hidden"><label>Leave this empty <input name="company"></label></p>
           <div class="form-grid">
             <div class="field"><label for="t-player">Player Name*</label><input id="t-player" name="player" required autocomplete="off"></div>
@@ -119,6 +118,7 @@
       <div class="socials" data-render="socials"></div>
     </div>
   </footer>
+  <script src="js/config.js"></script>
   <script src="data/site-data.js"></script>
   <script src="js/site.js"></script>
 </body>

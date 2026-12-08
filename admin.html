@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - Scottsdale Firebirds Baseball</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="img/firebirds-logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600&family=Righteous&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+  <header class="admin-bar">
+    <a class="admin-brand" href="index.html"><img src="img/firebirds-logo.svg" alt="" width="40" height="44"> Firebirds Admin</a>
+    <div class="admin-user" id="who" hidden><span id="who-email"></span> <button class="btn btn-gray btn-sm" id="sign-out" type="button">Sign out</button></div>
+  </header>
+  <div class="demo-note" id="demo-note" hidden>Demo mode: changes are saved only in this browser and nothing is sent anywhere.</div>
+
+  <main class="admin-main">
+    <!-- Setup needed -->
+    <section class="panel narrow" id="view-setup" hidden>
+      <h1>Admin isn’t connected yet</h1>
+      <p>Fill in <code>js/config.js</code> with your Supabase project’s URL and anon key (see the README, “Admin and forms setup”).</p>
+      <p><a class="btn" href="admin.html?demo">Try the demo</a></p>
+    </section>
+
+    <!-- Sign in -->
+    <section class="panel narrow" id="view-login" hidden>
+      <h1>Sign in</h1>
+      <form id="login-form" class="form-box">
+        <div class="field"><label for="l-email">Email</label><input id="l-email" type="email" autocomplete="username" required></div>
+        <div class="field"><label for="l-pass">Password</label><input id="l-pass" type="password" autocomplete="current-password" required minlength="8"></div>
+        <div class="btn-row">
+          <button class="btn" type="submit" data-mode="in">Sign in</button>
+          <button class="btn btn-gray" type="submit" data-mode="up">Create account</button>
+        </div>
+        <p class="small"><button class="linklike" type="button" id="forgot">Forgot password?</button></p>
+        <p class="small muted">New admin? Ask an existing admin to add your email on the Admins tab, then use “Create account”.</p>
+        <p class="form-status hidden" role="status"></p>
+      </form>
+    </section>
+
+    <!-- New password (after reset email) -->
+    <section class="panel narrow" id="view-newpass" hidden>
+      <h1>Set a new password</h1>
+      <form id="newpass-form" class="form-box">
+        <div class="field"><label for="np-pass">New password</label><input id="np-pass" type="password" autocomplete="new-password" required minlength="8"></div>
+        <button class="btn" type="submit">Save password</button>
+        <p class="form-status hidden" role="status"></p>
+      </form>
+    </section>
+
+    <!-- Signed in but not an admin -->
+    <section class="panel narrow" id="view-denied" hidden>
+      <h1>No admin access</h1>
+      <p>This account isn’t on the admin list. Ask an existing admin to add your email on the Admins tab, then sign in again.</p>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="view-app" hidden>
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-tab="messages" aria-selected="true">Messages <span class="badge" id="unread-count" hidden></span></button>
+        <button role="tab" data-tab="events" aria-selected="false">Schedule &amp; Tryouts</button>
+        <button role="tab" data-tab="coaches" aria-selected="false">Coaches</button>
+        <button role="tab" data-tab="banner" aria-selected="false">Banner</button>
+        <button role="tab" data-tab="admins" aria-selected="false">Admins</button>
+      </nav>
+
+      <div class="tab" id="tab-messages">
+        <div class="toolbar">
+          <div class="chips" id="msg-filter">
+            <button data-f="all" aria-pressed="true">All</button>
+            <button data-f="unread" aria-pressed="false">Unread</button>
+            <button data-f="contact" aria-pressed="false">Contact</button>
+            <button data-f="tryout" aria-pressed="false">Tryout sign-ups</button>
+            <button data-f="subscribe" aria-pressed="false">Subscribers</button>
+          </div>
+          <button class="btn btn-gray btn-sm" id="msg-csv" type="button">Download CSV</button>
+        </div>
+        <div id="msg-list" class="cards"></div>
+      </div>
+
+      <div class="tab" id="tab-events" hidden>
+        <form id="event-form" class="form-box">
+          <h3 id="event-form-title">Add an event</h3>
+          <input type="hidden" name="id">
+          <div class="form-grid three">
+            <div class="field"><label for="e-date">Date &amp; time (Arizona)*</label><input id="e-date" name="when" type="datetime-local" required></div>
+            <div class="field"><label for="e-kind">Type*</label>
+              <select id="e-kind" name="kind" required><option>Game</option><option>Tournament</option><option>Practice</option><option>Clinic</option><option>Tryout</option><option>Event</option></select></div>
+            <div class="field"><label for="e-team">Team*</label>
+              <select id="e-team" name="team" required><option>All</option><option>Youth</option><option>High School</option></select></div>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label for="e-title">Title*</label><input id="e-title" name="title" required maxlength="120" placeholder="e.g. 12U vs. Desert Storm"></div>
+            <div class="field"><label for="e-loc">Location</label><input id="e-loc" name="location" maxlength="120" placeholder="e.g. Scottsdale Sports Complex"></div>
+          </div>
+          <p class="small muted">Events with type “Tryout” also show on the Tryout page.</p>
+          <div class="btn-row"><button class="btn" type="submit">Save event</button><button class="btn btn-gray" type="button" id="event-cancel" hidden>Cancel edit</button></div>
+        </form>
+        <h3 class="list-title">Upcoming</h3>
+        <div id="event-list" class="rows"></div>
+        <details class="past"><summary>Past events</summary><div id="event-past" class="rows"></div></details>
+      </div>
+
+      <div class="tab" id="tab-coaches" hidden>
+        <form id="coach-form" class="form-box">
+          <h3 id="coach-form-title">Add a coach</h3>
+          <input type="hidden" name="id">
+          <div class="form-grid">
+            <div class="field"><label for="co-name">Name*</label><input id="co-name" name="name" required maxlength="80"></div>
+            <div class="field"><label for="co-role">Role</label><input id="co-role" name="role" maxlength="80" placeholder="e.g. Pitching Coach"></div>
+          </div>
+          <div class="field"><label for="co-bio">Bio</label><textarea id="co-bio" name="bio" maxlength="1500"></textarea></div>
+          <div class="form-grid">
+            <div class="field"><label for="co-photo">Photo link</label><input id="co-photo" name="photo_url" placeholder="img/coaches/name.jpg or https://…"></div>
+            <div class="field"><label for="co-order">Order on page</label><input id="co-order" name="sort_order" type="number" value="0"></div>
+          </div>
+          <div class="btn-row"><button class="btn" type="submit">Save coach</button><button class="btn btn-gray" type="button" id="coach-cancel" hidden>Cancel edit</button></div>
+        </form>
+        <p class="small muted">Until you add a coach here, the Coaches page shows the sample coaches.</p>
+        <div id="coach-list" class="rows"></div>
+      </div>
+
+      <div class="tab" id="tab-banner" hidden>
+        <form id="banner-form" class="form-box">
+          <h3>Announcement banner</h3>
+          <p class="small muted">The black bar at the top of every page.</p>
+          <div class="field check"><label><input type="checkbox" name="show"> Show the banner</label></div>
+          <div class="field"><label for="b-text">Text</label><input id="b-text" name="text" maxlength="160"></div>
+          <div class="form-grid">
+            <div class="field"><label for="b-linktext">Link text</label><input id="b-linktext" name="linkText" maxlength="40"></div>
+            <div class="field"><label for="b-link">Link goes to</label><input id="b-link" name="link" placeholder="tryouts.html"></div>
+          </div>
+          <button class="btn" type="submit">Save banner</button>
+          <p class="form-status hidden" role="status"></p>
+        </form>
+      </div>
+
+      <div class="tab" id="tab-admins" hidden>
+        <form id="admin-form" class="form-box">
+          <h3>Add an admin</h3>
+          <p class="small muted">After you add them, they open this page and click “Create account” with the same email.</p>
+          <div class="inline-form"><input id="a-email" name="email" type="email" required placeholder="name@example.com" aria-label="Email"><button class="btn" type="submit">Add</button></div>
+        </form>
+        <div id="admin-list" class="rows"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

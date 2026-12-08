@@ -284,3 +284,5 @@ textarea { min-height: 140px; resize: vertical; }
   .photo-band .hitter-band { height: 170px; left: 4px; bottom: auto; top: -64px; }
   .media .hitter-photo { height: 56%; right: -4px; }
 }
+
+[hidden] { display: none !important; }
