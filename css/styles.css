@@ -111,8 +111,25 @@ p { margin: 0 0 1em; }
 .hero { background: #000; color: var(--light-text); padding: 110px 0; }
 .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
 .hero h1 { color: var(--light-text); max-width: 14ch; }
-.hero .phone { display: inline-block; margin-top: 34px; color: var(--dim-text); font-size: 1.35rem; text-decoration: none; }
-.hero .phone:hover { color: #fff; }
+.hero-loc { margin: 0 0 26px; }
+.hero-loc a { color: var(--dim-text); text-decoration: none; font-size: 1.1rem; letter-spacing: .5px; }
+.hero-loc a:hover { color: #fff; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn-outline { background: transparent; color: #fff; border: 2px solid #fff; }
+.btn-outline:hover { background: var(--yellow); border-color: var(--yellow); color: #000; }
+.flyer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 320px)); gap: 32px; justify-content: center; text-align: center; }
+.flyer img { width: 100%; height: auto; display: block; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+.flyer h3 { margin: 18px 0 4px; }
+.flyer .meta { color: var(--red); text-transform: uppercase; letter-spacing: 1.5px; font-size: .9rem; }
+.flyer-soon { aspect-ratio: 8.5 / 11; background: #111; color: #fff; display: grid; place-content: center; justify-items: center; gap: 18px; text-transform: uppercase; letter-spacing: 2px; font-size: .9rem; }
+.flyer-soon img { width: 110px; box-shadow: none; }
+.train-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.train-item { background: #fff; padding: 28px 26px; border-top: 4px solid var(--red); }
+.train-item h3 { margin-top: 0; }
+.train-item p { color: var(--gray-text); margin-bottom: 0; }
+@media (max-width: 900px) { .train-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .train-grid { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .hero-actions { justify-content: center; } }
 .hero-logo { width: min(100%, 300px); height: auto; justify-self: center; }
 .page-hero { background: #000; color: var(--light-text); padding: 70px 0; text-align: center; }
 .page-hero h1 { color: var(--light-text); margin: 0 auto .4em; max-width: none; }

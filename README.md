@@ -8,7 +8,7 @@ Images: `img/firebirds-logo.svg` and `img/firebirds-logo-yellow.svg` (the club l
 
 | File | Page |
 |---|---|
-| `index.html` | Home, in the same order as the old site: welcome, USA Prime, connect with us, photos, Youth/High School/Development, contact band, mission and philosophy, game schedule, subscribe, FAQ, contact |
+| `index.html` | Home, in the same order as the old site: welcome, connect with us, photos, Youth/High School/Development, contact band, mission and philosophy, game schedule, subscribe, FAQ, contact |
 | `programs.html` | Youth travel (10U–14U), high school (15U–18U), training and clinics |
 | `youth.html` | 10U–14U teams: their events and assigned coaches |
 | `high-school.html` | High school 15U–18U: their events and assigned coaches |
@@ -16,7 +16,7 @@ Images: `img/firebirds-logo.svg` and `img/firebirds-logo-yellow.svg` (the club l
 | `tryouts.html` | 10U-18U Tryout: dates, how tryouts work, what to bring, sign-up form |
 | `schedule.html` | All events, filterable by team |
 | `coaches.html` | Coaching staff |
-| `about.html` | Mission, philosophy, USA Prime affiliation |
+| `about.html` | Mission and philosophy |
 | `contact.html` | Phone, location, contact form |
 | `admin.html` | Admin dashboard (not linked from the site, hidden from search): messages, schedule and tryout dates, coaches, banner, admin users |
 
@@ -83,7 +83,7 @@ The empty `.nojekyll` file tells GitHub to serve the files as-is.
 
 Built in so Google, ChatGPT, Claude, Perplexity and others can find and describe the club accurately:
 
-- **Structured data (JSON-LD)** on every page: `SportsOrganization` with name, address, phone, ages, areas served, social profiles and USA Prime membership, plus breadcrumbs. The home page also has `FAQPage` data.
+- **Structured data (JSON-LD)** on every page: `SportsOrganization` with name, address, phone, ages, areas served and social profiles, plus breadcrumbs. The home page also has `FAQPage` data.
 - **FAQ section** on the home page answering the questions parents ask AI assistants ("youth travel baseball Scottsdale", "Firebirds tryouts", etc.).
 - **`llms.txt`** — a plain-text summary of the club for AI assistants.
 - **`robots.txt`** — explicitly allows search and AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended and others) and points to the sitemap.
@@ -95,5 +95,5 @@ Built in so Google, ChatGPT, Claude, Perplexity and others can find and describe
 1. **Domain:** the site assumes `https://firebirdsaz.org`. That domain currently isn't registered to anything. If you use a different domain, find-and-replace `https://firebirdsaz.org` across all files.
 2. After launch, add the site to **Google Search Console** and **Bing Webmaster Tools** and submit `sitemap.xml` (Bing feeds ChatGPT search and Copilot).
 3. Create or claim a **Google Business Profile** for the club with the same name, address and phone — this matters a lot for local and AI answers.
-4. Keep the name, address and phone identical everywhere (site, Google, Instagram, Facebook, USA Prime listings).
+4. Keep the name, address and phone identical everywhere (site, Google, Instagram, Facebook).
 5. Add real photos (with descriptive `alt` text), coach bios and tryout dates — specific, current facts are what AI answers quote.

@@ -111,6 +111,18 @@
     }).join("") : '<div class="empty"><strong>Tryout dates coming soon.</strong><br>Register your interest below and we’ll contact you as soon as dates are set.</div>';
   };
 
+  R.flyers = function (el) {
+    var f = (D.tryouts || {}).flyers || [];
+    var section = el.closest("[data-hide-empty]");
+    if (section) section.hidden = !f.length;
+    el.innerHTML = f.map(function (x) {
+      var pic = x.image
+        ? '<a href="' + esc(x.image) + '" target="_blank" rel="noopener"><img src="' + esc(x.image) + '" alt="' + esc(x.title) + ' flyer" loading="lazy"></a>'
+        : '<div class="flyer-soon"><img src="img/firebirds-logo.svg" alt=""><span>Flyer coming soon</span></div>';
+      return '<article class="flyer">' + pic + "<h3>" + esc(x.title) + "</h3>" + (x.when ? '<p class="meta">' + esc(x.when) + "</p>" : "") + "</article>";
+    }).join("");
+  };
+
   R.bring = function (el) {
     el.innerHTML = ((D.tryouts || {}).bring || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
   };

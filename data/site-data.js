@@ -16,15 +16,14 @@ window.FIREBIRDS = {
     name: "Scottsdale Firebirds Baseball",
     shortName: "Firebirds AZ",
     tagline: "Elite youth travel baseball in Scottsdale, Arizona",
-    phone: "(480) 600-0419",
-    phoneHref: "+14806000419",
+    phone: "602.845.0407",
+    phoneHref: "+16028450407",
     email: "", // add a public club email, e.g. "info@firebirdsaz.org"
     address: "Scottsdale Airpark Center, Scottsdale, AZ 85260",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=Scottsdale+Airpark+Scottsdale+AZ+85260",
     instagram: "https://www.instagram.com/scottsdalefirebirds",
     facebook: "https://www.facebook.com/330017824490831",
     teamStoreUrl: "", // add the team store link when there is one
-    affiliation: { name: "USA Prime Arizona", url: "https://usaprimearizona.com" }
   },
 
   // Banner at the top of the home page. Set show: false to hide it.
@@ -38,9 +37,11 @@ window.FIREBIRDS = {
   tryouts: {
     ages: "10U – 18U",
     // Add real sessions here. Leave the list empty to show "dates coming soon".
-    sessions: [
-      { start: "2027-01-16T09:00:00-07:00", ages: "10U – 14U", location: "Scottsdale", sample: true },
-      { start: "2027-01-16T12:00:00-07:00", ages: "15U – 18U", location: "Scottsdale", sample: true }
+    sessions: [],
+    // Flyers shown on the tryout page. Put the image in img/flyers/ and set image: "img/flyers/name.jpg".
+    // Leave image empty to show a "flyer coming soon" card.
+    flyers: [
+      { title: "High School Tryout", when: "Wednesday, January 20, 2027", image: "" }
     ],
     bring: [
       "Glove, bat and helmet",
@@ -65,6 +66,11 @@ window.FIREBIRDS = {
   // groups: any of "Youth" (10U–14U), "High School", "Development" — the pages the coach appears on.
   // lessons: true if they give private lessons (shows on the Development page with their specialties).
   coaches: [
-    { name: "Dean Symancyk", role: "Director / Head Coach", groups: ["Youth", "High School"], lessons: false, specialties: "", bio: "Dean has almost 20 years of coaching experience and is the head baseball coach at Paradise Valley High School.", photo: "img/coaches/dean-symancyk.jpg" }
+    { name: "Dean Symancyk", role: "Director / Head Coach", groups: ["Youth", "High School"], lessons: false, specialties: "", bio: "Dean has almost 20 years of coaching experience and is the head baseball coach at Paradise Valley High School.", photo: "img/coaches/dean-symancyk.jpg" },
+    { name: "Coach Kyle", role: "Coach", groups: [], lessons: false, specialties: "", bio: "Bio coming soon.", photo: "" },
+    { name: "Reed Interdonato", role: "Pitching Coach", groups: ["Youth", "High School", "Development"], lessons: true, specialties: "Pitching", bio: "A Scottsdale native and Horizon High School graduate, Reed pitched in college at Monmouth and William & Mary, and in the summer NECBL with the Vermont Mountaineers.", photo: "img/coaches/reed-interdonato.jpg" },
+    { name: "Coach Luke", role: "Coach", groups: [], lessons: false, specialties: "", bio: "Bio coming soon.", photo: "" },
+    { name: "Coach Keanu", role: "Coach", groups: [], lessons: false, specialties: "", bio: "Bio coming soon.", photo: "" },
+    { name: "Coach Garrison", role: "Coach", groups: [], lessons: false, specialties: "", bio: "Bio coming soon.", photo: "" }
   ]
 };
