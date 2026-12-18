@@ -118,7 +118,7 @@
 
   /* ================= Views ================= */
   function showView(name) {
-    ["setup", "login", "newpass", "denied", "app"].forEach(function (v) { $("#view-" + v).hidden = v !== name; });
+    ["loading", "offline", "setup", "login", "newpass", "denied", "app"].forEach(function (v) { $("#view-" + v).hidden = v !== name; });
   }
   function status(form, html, bad) {
     var s = $(".form-status", form);
@@ -129,13 +129,20 @@
 
   var api, me = null;
 
+  // If Supabase doesn't answer (for example the free project was paused), say so instead of a blank page.
+  function withTimeout(p, ms) {
+    return Promise.race([p, new Promise(function (_, no) { setTimeout(function () { no(new Error("timeout")); }, ms); })]);
+  }
+  function offline() { showView("offline"); }
+
   function start() {
     if (DEMO) { api = demoApi(); $("#demo-note").hidden = false; }
     else if (CFG.supabaseUrl && CFG.supabaseAnonKey && window.supabase) api = supabaseApi();
     else { showView("setup"); return; }
     api.onRecovery(function () { showView("newpass"); });
     if (/type=recovery/.test(location.hash)) { showView("newpass"); return; }
-    api.session().then(enter).catch(fail);
+    showView("loading");
+    withTimeout(api.session(), 12000).then(enter).catch(offline);
   }
 
   function enter(session) {
@@ -143,11 +150,12 @@
     $("#who").hidden = !me;
     $("#who-email").textContent = me || "";
     if (!me) { showView("login"); return; }
-    api.isAdmin().then(function (ok) {
+    showView("loading");
+    withTimeout(api.isAdmin(), 12000).then(function (ok) {
       if (!ok) { showView("denied"); return; }
       showView("app");
       loadAll();
-    }).catch(fail);
+    }).catch(offline);
   }
 
   /* ---------- Sign in / account ---------- */

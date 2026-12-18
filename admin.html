@@ -20,6 +20,17 @@
   <div class="demo-note" id="demo-note" hidden>Demo mode: changes are saved only in this browser and nothing is sent anywhere.</div>
 
   <main class="admin-main">
+    <section class="panel narrow" id="view-loading">
+      <p class="muted">Loading…</p>
+    </section>
+
+    <section class="panel narrow" id="view-offline" hidden>
+      <h1>Can’t reach the database</h1>
+      <p>The Firebirds database isn’t answering right now. The most common reason is that the free Supabase project was paused after a quiet week.</p>
+      <p>Sign in at <a href="https://supabase.com/dashboard" target="_blank" rel="noopener">supabase.com/dashboard</a>, open the <strong>firebirds-az</strong> project and click <strong>Resume project</strong>. It takes a few minutes; then reload this page.</p>
+      <p><button class="btn" type="button" onclick="location.reload()">Try again</button></p>
+    </section>
+
     <!-- Setup needed -->
     <section class="panel narrow" id="view-setup" hidden>
       <h1>Admin isn’t connected yet</h1>
