@@ -65,8 +65,6 @@ window.FIREBIRDS = {
   // groups: any of "Youth" (10U–14U), "High School", "Development" — the pages the coach appears on.
   // lessons: true if they give private lessons (shows on the Development page with their specialties).
   coaches: [
-    { name: "Coach name", role: "Head Coach / Director", groups: ["Youth", "High School"], lessons: true, specialties: "Hitting, infield defense", bio: "Bio coming soon — playing and coaching background, teams and specialties.", photo: "", sample: true },
-    { name: "Coach name", role: "Pitching Coach", groups: ["High School", "Development"], lessons: true, specialties: "Pitching mechanics, velocity, arm care", bio: "Bio coming soon.", photo: "", sample: true },
-    { name: "Coach name", role: "Hitting Coach", groups: ["Youth", "Development"], lessons: false, specialties: "", bio: "Bio coming soon.", photo: "", sample: true }
+    { name: "Dean Symancyk", role: "Director / Head Coach", groups: ["Youth", "High School"], lessons: false, specialties: "", bio: "Dean has almost 20 years of coaching experience and is the head baseball coach at Paradise Valley High School.", photo: "img/coaches/dean-symancyk.jpg" }
   ]
 };
