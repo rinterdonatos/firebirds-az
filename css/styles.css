@@ -292,6 +292,8 @@ textarea { min-height: 140px; resize: vertical; }
 
 /* Coach groups, specialties and lessons */
 .coach .specialties { color: var(--ink); }
+.coach .coach-contact a { color: #000; }
+.coach .coach-contact a:hover { color: var(--red); }
 .coach-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 4px 0 18px; }
 .coach-tags a { font-size: .78rem; text-transform: uppercase; letter-spacing: 1.5px; padding: 4px 9px; border: 1px solid #000; color: #000; text-decoration: none; }
 .coach-tags a:hover { background: #000; color: #fff; }

@@ -155,6 +155,11 @@
         "<h3>" + esc(c.name) + (c.sample ? SAMPLE : "") + '</h3><div class="role">' + esc(c.role) + "</div>" +
         (c.specialties ? '<p class="specialties"><strong>Specialties:</strong> ' + esc(c.specialties) + "</p>" : "") +
         (c.bio ? "<p>" + esc(c.bio) + "</p>" : "") +
+        (c.email || c.phone ? '<p class="coach-contact">' +
+          (c.email ? '<a href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a>" : "") +
+          (c.email && c.phone ? "<br>" : "") +
+          (c.phone ? '<a href="tel:+1' + esc(String(c.phone).replace(/\D/g, "").slice(-10)) + '">' + esc(c.phone) + "</a>" : "") +
+          "</p>" : "") +
         (tags ? '<div class="coach-tags">' + tags + "</div>" : "") +
         (lessons ? '<a class="btn" href="contact.html?lesson=' + encodeURIComponent(c.name) + '#contact-form">Ask about lessons</a>' : "") +
         "</article>";
