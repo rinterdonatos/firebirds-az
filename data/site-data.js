@@ -66,7 +66,7 @@ window.FIREBIRDS = {
   // groups: any of "Youth" (10U–14U), "High School", "Development" — the pages the coach appears on.
   // lessons: true if they give private lessons (shows on the Development page with their specialties).
   coaches: [
-    { name: "Dean Symancyk", role: "Director / Head Coach", groups: ["Youth", "High School"], lessons: false, specialties: "", bio: "Dean has almost 20 years of coaching experience and is the head baseball coach at Paradise Valley High School.", photo: "img/coaches/dean-symancyk.jpg", email: "deanbaseball@gmail.com", phone: "480.600.0419" },
+    { name: "Dean Symancyk", role: "Director / Head Coach", groups: ["Youth", "High School", "Development"], lessons: true, specialties: "Hitting, defense", bio: "Dean has almost 20 years of coaching experience and is the head baseball coach at Paradise Valley High School.", photo: "img/coaches/dean-symancyk.jpg", email: "deanbaseball@gmail.com", phone: "480.600.0419" },
     { name: "Coach Kyle", role: "Coach", groups: [], lessons: false, specialties: "", bio: "Bio coming soon.", photo: "" },
     { name: "Reed Interdonato", role: "Pitching Coach", groups: ["Youth", "High School", "Development"], lessons: true, specialties: "Pitching", bio: "A Scottsdale native and Horizon High School graduate, Reed pitched in college at Monmouth and William & Mary, and in the summer NECBL with the Vermont Mountaineers.", photo: "img/coaches/reed-interdonato.jpg" },
     { name: "Coach Luke", role: "Coach", groups: [], lessons: false, specialties: "", bio: "Bio coming soon.", photo: "" },
